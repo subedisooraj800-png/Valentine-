@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day, Susma ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    /* 1. Added a soft gradient background */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ffe6eb 0%, #ffc1cc 100%);
+        text-align: center;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    h1 {
+        margin-top: 30px;
+        font-size: 36px;
+        color: #d12f63;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .message {
+        font-size: 20px;
+        margin: 10px 25px;
+        color: #555;
+        font-style: italic;
+    }
+
+    /* 2. Enhanced Hearts with variety */
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: fall linear infinite;
+        opacity: 0.8;
+        pointer-events: none;
+    }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* 3. Improved Image Slider */
+    .slider {
+        position: relative;
+        max-width: 380px;
+        height: 450px; /* Fixed height to prevent jumping */
+        margin: 20px auto;
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .slider img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+    .slider img.active {
+        opacity: 1;
+    }
+
+    .btn {
+        background: #ff4d79;
+        padding: 15px 35px;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-size: 20px;
+        margin: 25px 0;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 77, 121, 0.4);
+        transition: transform 0.2s, background 0.3s;
+    }
+    .btn:hover {
+        background: #e6395a;
+        transform: scale(1.05);
+    }
+
+    .hiddenMessage {
+        display: none;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px;
+        border: 2px dashed #ff4d79;
+        animation: fadeIn 1.5s;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .timeline-item {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 15px;
+        margin: 10px auto;
+        width: 85%;
+        border-radius: 10px;
+        border-left: 5px solid #ff4d79;
+        text-align: left;
+    }
+
+    .letter-box {
+        width: 85%;
+        max-width: 500px;
+        background: white;
+        padding: 30px;
+        margin: 30px auto;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        line-height: 1.8;
+        font-family: 'Georgia', serif;
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="sang-rahiyo.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Happy Valentine's Day, Susma ❤️</h1>
+<p class="message">You are my world, maya ❤️🫶🏻</p>
+
+<div class="slider">
+    <img src="photo1.jpg" class="active">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+</div>
+
+<button class="btn" onclick="revealSurprise()">Click for a Surprise 💝</button>
+
+<div id="surprise" class="hiddenMessage">
+    <h2>I love you more than words can ever explain! ❤️</h2>
+    <p>Forever yours – Suraj 🫶🏻</p>
+</div>
+
+<p style="font-size: 24px; font-weight: bold; color: #c2185b;">Our Beautiful Journey ❤️</p>
+
+<div class="timeline">
+    <div class="timeline-item"><strong>✨ The Day We Met:</strong> The moment everything changed.</div>
+    <div class="timeline-item"><strong>💞 First Photo Together:</strong> A memory I’ll always cherish.</div>
+    <div class="timeline-item"><strong>💍 The Future:</strong> More memories, more dreams, more us.</div>
+</div>
+
+<div class="letter-box">
+    My dearest Susma,<br><br>
+    I just want to say how grateful I am for you. You bring joy into my days and calm into my chaos. Being with you feels like home.<br><br>
+    With all my love,<br>
+    <strong>Suraj ❤️</strong>
+</div>
+
+<footer>Made with love by Suraj ❤️</footer>
+
+<script>
+// 1. Reveal Surprise & Start Music (Solves autoplay issues)
+function revealSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    const music = document.getElementById("bgMusic");
+    music.play().catch(e => console.log("Music needs interaction first"));
+    
+    // Smooth scroll to the surprise
+    document.getElementById("surprise").scrollIntoView({ behavior: 'smooth' });
+}
+
+// 2. Automatic Image Slider Logic
+let photoIndex = 0;
+const photos = document.querySelectorAll('.slider img');
+
+function nextPhoto() {
+    photos[photoIndex].classList.remove('active');
+    photoIndex = (photoIndex + 1) % photos.length;
+    photos[photoIndex].classList.add('active');
+}
+setInterval(nextPhoto, 3000);
+
+// 3. Falling Hearts with Random Characters
+function createHeart() {
+    const heart = document.createElement("div");
+    const icons = ["❤️", "💖", "🌸", "💕"];
+    heart.className = "heart";
+    heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
